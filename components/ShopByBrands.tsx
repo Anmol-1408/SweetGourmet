@@ -146,13 +146,71 @@ const ShopByBrands = async () => {
         </div>
 
         {/* Features Footer */}
-        <div className="text-center mt-10 pt-8 border-t border-shop_light_green/20">
+        {/* <div className="text-center mt-10 pt-8 border-t border-shop_light_green/20">
           <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-shop_light_pink to-shop_light_bg rounded-2xl border border-shop_orange/20">
             <div className="w-2 h-2 bg-shop_orange rounded-full animate-pulse"></div>
             <span className="text-dark-text font-medium">
               Trusted by thousands of customers worldwide
             </span>
             <div className="w-2 h-2 bg-shop_orange rounded-full animate-pulse"></div>
+          </div>
+        </div> */}
+        {/* Bottom Stats Section */}
+        <div className="mt-12 pt-8 border-t border-shop_light_blue/20">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="text-3xl text-light-color font-bold bg-gradient-to-r from-shop_dark_blue to-shop_light_blue bg-clip-text mb-2">
+                50K+
+              </div>
+              <div className="text-sm text-dark-color font-medium">
+                Happy Customers
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl text-light-color font-bold bg-gradient-to-r from-shop_dark_blue to-shop_light_blue bg-clip-text mb-2">
+                100K+
+              </div>
+              <div className="text-sm text-dark-color font-medium">
+                Products Sold
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl text-light-color font-bold bg-gradient-to-r from-shop_dark_blue to-shop_light_blue bg-clip-text mb-2">
+                99%
+              </div>
+              <div className="text-sm text-dark-color font-medium">
+                Satisfaction Rate
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl text-light-color font-bold bg-gradient-to-r from-shop_dark_blue to-shop_light_blue bg-clip-text mb-2">
+                24/7
+              </div>
+              <div className="text-sm text-dark-color font-medium">
+                Customer Support
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Trust Badge */}
+        <div className="text-center mt-8">
+          <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-shop_light_pink to-shop_light_bg rounded-2xl border border-shop_light_blue/20 shadow-md">
+            <ShieldCheck className="w-6 h-6 text-shop_dark_blue" />
+            <span className="text-dark-text font-semibold">
+              Trusted by thousands of satisfied customers worldwide
+            </span>
+            <div className="flex gap-1">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <svg
+                  key={star}
+                  className="w-5 h-5 text-yellow-400 fill-current"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                </svg>
+              ))}
+            </div>
           </div>
         </div>
       </div>

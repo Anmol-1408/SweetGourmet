@@ -6,8 +6,18 @@ export const structure: StructureResolver = (S) =>
     .title("Ecommerce Admin")
     .items([
       S.documentTypeListItem("category").title("Categories"),
+      S.listItem()
+        .title("Deal Countdown")
+        .child(
+          S.document()
+            .schemaType("dealSettings")
+            .documentId("dealSettings")
+            .title("Deal Countdown")
+        ),
       S.divider(),
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() && !["category"].includes(item.getId()!)
+        (item) =>
+          item.getId() &&
+          !["category", "dealSettings"].includes(item.getId()!)
       ),
     ]);

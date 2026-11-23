@@ -279,7 +279,7 @@ const ShopFeatures = () => {
                   <p className="text-sm text-light-color leading-relaxed">
                     {feature.description}
                   </p>
-                  <div className="text-xs text-shop_dark_blue font-medium pt-2 opacity-0 group-hover:opacity-100 hoverEffect">
+                  <div className="text-xs text-dark-color text-shop_dark_blue font-medium pt-2 opacity-0 group-hover:opacity-100 hoverEffect">
                     Click to learn more →
                   </div>
                 </div>

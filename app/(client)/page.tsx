@@ -34,7 +34,7 @@ export default async function Home() {
       <div className="py-10">
         <ProductGrid />
         <HomeCategories categories={categories} />
-        <ShopFeatures />
+        {/* <ShopFeatures /> */}
         <ShopByBrands />
         <LatestBlog />
       </div>

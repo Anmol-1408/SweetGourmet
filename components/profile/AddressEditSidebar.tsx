@@ -44,7 +44,7 @@ interface AddressEditSidebarProps {
   onClose: () => void;
   address?: Address | null;
   userId: string;
-  onAddressChange?: () => void;
+  onAddressChange?: () => void | Promise<void>;
 }
 
 export default function AddressEditSidebar({

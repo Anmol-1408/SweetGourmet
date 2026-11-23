@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { backendClient } from "@/sanity/lib/backendClient";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function GET() {
   try {
     const { userId } = await auth();
@@ -34,6 +37,9 @@ export async function GET() {
         state,
         zip,
         country,
+        countryCode,
+        stateCode,
+        subArea,
         default,
         type,
         createdAt
@@ -44,6 +50,10 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       addresses,
+    }, {
+      headers: {
+        "Cache-Control": "private, no-store, max-age=0, must-revalidate",
+      },
     });
   } catch (error) {
     console.error("Error fetching addresses:", error);

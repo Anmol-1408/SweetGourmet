@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -48,6 +48,9 @@ interface Address {
   type: "home" | "office" | "other";
   createdAt?: string;
   phone?: string;
+  subArea?: string;
+  countryCode?: string;
+  stateCode?: string;
 }
 
 interface SanityUser {
@@ -85,9 +88,42 @@ interface ProfileClientProps {
 
 export default function ProfileClient({ userData }: ProfileClientProps) {
   const { clerk, sanity } = userData;
+  const [addresses, setAddresses] = useState<Address[]>(
+    sanity?.addresses ?? []
+  );
+  const [addressesLoading, setAddressesLoading] = useState(true);
+  const [addressesError, setAddressesError] = useState<string | null>(null);
   const [profileSidebarOpen, setProfileSidebarOpen] = useState(false);
   const [addressSidebarOpen, setAddressSidebarOpen] = useState(false);
   const [editingAddress, setEditingAddress] = useState<Address | null>(null);
+
+  const refreshAddresses = useCallback(async () => {
+    try {
+      setAddressesLoading(true);
+      setAddressesError(null);
+      const response = await fetch("/api/user/addresses", {
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to load your addresses.");
+      }
+
+      const data: { addresses?: Address[] } = await response.json();
+      setAddresses(data.addresses ?? []);
+    } catch (error) {
+      console.error("Error loading profile addresses:", error);
+      setAddressesError(
+        error instanceof Error ? error.message : "Failed to load your addresses."
+      );
+    } finally {
+      setAddressesLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshAddresses();
+  }, [refreshAddresses]);
 
   const displayName =
     clerk.firstName && clerk.lastName
@@ -344,11 +380,22 @@ export default function ProfileClient({ userData }: ProfileClientProps) {
           </div>
         </CardHeader>
         <CardContent>
-          {sanity?.addresses && sanity.addresses.length > 0 ? (
+          {addressesLoading ? (
+            <p className="py-8 text-center text-gray-500">
+              Loading shipping addresses...
+            </p>
+          ) : addressesError ? (
+            <div className="py-8 text-center">
+              <p className="mb-4 text-red-600">{addressesError}</p>
+              <Button variant="outline" onClick={refreshAddresses}>
+                Try Again
+              </Button>
+            </div>
+          ) : addresses.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {sanity.addresses.map((address) => (
+              {addresses.map((address) => (
                 <div
-                  key={address._id}
+                  key={address._id ?? `${address.address}-${address.zip}`}
                   className="border rounded-lg p-4 space-y-3 hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-center justify-between">
@@ -415,6 +462,7 @@ export default function ProfileClient({ userData }: ProfileClientProps) {
           onClose={() => setAddressSidebarOpen(false)}
           address={editingAddress}
           userId={clerk.id}
+          onAddressChange={refreshAddresses}
         />
       )}
     </div>

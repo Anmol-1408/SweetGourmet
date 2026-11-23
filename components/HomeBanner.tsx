@@ -24,7 +24,7 @@ const HomeBanner = async () => {
             {/* Left Content */}
             <div className="flex-1 text-center lg:text-left space-y-8">
               {/* Badge */}
-              <div className="flex justify-center lg:justify-start">
+              {/* <div className="flex justify-center lg:justify-start">
                 <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg border border-white/20 animate-fadeInUp">
                   <Zap className="w-4 h-4 text-orange-500 animate-pulse" />
                   <span className="text-sm font-semibold text-shop_dark_green">
@@ -32,7 +32,7 @@ const HomeBanner = async () => {
                   </span>
                   <div className="w-2 h-2 bg-red-500 rounded-full animate-ping"></div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Main Title */}
               <div className="space-y-4">

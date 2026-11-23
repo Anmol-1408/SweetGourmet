@@ -5,6 +5,7 @@ import DealCountdown from "@/components/DealCountdown";
 import DynamicBreadcrumb from "@/components/DynamicBreadcrumb";
 import { Product } from "@/sanity.types";
 import { getDealProducts, getCategories } from "@/sanity/queries";
+import { getDealCountdownEndDate } from "@/sanity/queries/dealSettings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,7 +22,11 @@ import {
 import Link from "next/link";
 
 const DealPage = async () => {
-  const [products] = await Promise.all([getDealProducts(), getCategories()]);
+  const [products, , dealEndDate] = await Promise.all([
+    getDealProducts(),
+    getCategories(),
+    getDealCountdownEndDate(),
+  ]);
 
   // Calculate deal statistics
   const totalProducts = products?.length || 0;
@@ -105,7 +110,7 @@ const DealPage = async () => {
               {/* Countdown Timer */}
               <div className="lg:flex-shrink-0">
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/20">
-                  <DealCountdown />
+                  <DealCountdown endDate={dealEndDate} />
                 </div>
               </div>
             </div>
@@ -114,7 +119,7 @@ const DealPage = async () => {
       </Container>
 
       {/* Deal Features */}
-      <Container className="py-6 sm:py-8">
+      {/* <Container className="py-6 sm:py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {[
             {
@@ -164,7 +169,7 @@ const DealPage = async () => {
             </Card>
           ))}
         </div>
-      </Container>
+      </Container> */}
 
       {/* Products Section */}
       <Container className="py-8 sm:py-12">
