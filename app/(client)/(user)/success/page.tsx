@@ -6,8 +6,6 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { MY_ORDERS_QUERYResult } from "@/sanity.types";
-import { client } from "@/sanity/lib/client";
-import { defineQuery } from "next-sanity";
 import { useUser } from "@clerk/nextjs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -24,13 +22,6 @@ const SuccessPage = () => {
   const { user } = useUser();
   const userId = user?.id;
 
-  const query =
-    defineQuery(`*[_type == 'order' && clerkUserId == $userId] | order(orderDate desc){
-  ...,products[]{
-    ...,product->
-  }
-}`);
-
   useEffect(() => {
     const fetchData = async () => {
       if (!userId) {
@@ -39,15 +30,21 @@ const SuccessPage = () => {
       }
 
       try {
-        const ordersData = await client.fetch(query, { userId });
-        setOrders(ordersData as MY_ORDERS_QUERYResult);
+        const response = await fetch("/api/orders", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("Failed to fetch orders");
+        }
+
+        const orderData: { orders?: MY_ORDERS_QUERYResult } =
+          await response.json();
+        setOrders(orderData.orders || []);
       } catch (error) {
         console.error("Error fetching orders:", error);
       }
     };
 
     fetchData();
-  }, [userId, query]);
+  }, [userId]);
 
   return (
     <div className="min-h-screen bg-linear-to-br from-green-50 to-blue-50 py-12 px-4">

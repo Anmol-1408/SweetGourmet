@@ -101,27 +101,28 @@ export const getMyOrders = async (
 
   try {
     const [orders, totalCount] = await Promise.all([
-      sanityFetch({
-        query: MY_ORDERS_QUERY,
-        params: {
+      writeClient.fetch(
+        MY_ORDERS_QUERY,
+        {
           userId,
           start: offset,
           end: offset + limit - 1,
         },
-        stega: false,
-      }),
-      sanityFetch({
-        query: COUNT_QUERY,
-        params: { userId },
-      }),
+        { next: { revalidate: 0 } }
+      ),
+      writeClient.fetch(
+        COUNT_QUERY,
+        { userId },
+        { next: { revalidate: 0 } }
+      ),
     ]);
 
     return {
-      orders: orders?.data || [],
-      totalCount: totalCount?.data || 0,
-      totalPages: Math.ceil((totalCount?.data || 0) / limit),
+      orders: orders || [],
+      totalCount: totalCount || 0,
+      totalPages: Math.ceil((totalCount || 0) / limit),
       currentPage: page,
-      hasNextPage: page < Math.ceil((totalCount?.data || 0) / limit),
+      hasNextPage: page < Math.ceil((totalCount || 0) / limit),
       hasPrevPage: page > 1,
     };
   } catch (error) {

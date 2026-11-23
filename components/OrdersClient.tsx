@@ -32,7 +32,7 @@ export default function OrdersClient({
   hasNextPage,
   hasPrevPage,
 }: OrdersClientProps) {
-  const [orders] = useState(initialOrders || []);
+  const orders = initialOrders || [];
   const [isPending, startTransition] = useTransition();
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const router = useRouter();

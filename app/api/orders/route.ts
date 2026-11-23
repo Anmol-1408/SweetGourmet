@@ -9,6 +9,9 @@ import {
 } from "@/lib/orderStatus";
 import crypto from "crypto";
 import { sendOrderStatusNotification } from "@/lib/notificationService";
+import { invalidateUserOrders } from "@/lib/cache";
+
+export const dynamic = "force-dynamic";
 
 interface CartItem {
   product: {
@@ -30,7 +33,11 @@ export async function GET() {
 
     const orders = await getMyOrders(userId);
 
-    return NextResponse.json(orders || []);
+    return NextResponse.json(orders || [], {
+      headers: {
+        "Cache-Control": "private, no-store, max-age=0, must-revalidate",
+      },
+    });
   } catch (error) {
     console.error("Error fetching orders:", error);
     return NextResponse.json(
@@ -151,6 +158,7 @@ export const POST = async (request: NextRequest) => {
 
     // Create order in Sanity using writeClient (has create permissions)
     const createdOrder = await writeClient.create(orderData);
+    await invalidateUserOrders(userId);
 
     // Track order placed event
     try {
