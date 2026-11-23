@@ -88,15 +88,21 @@ export function ServerCartContent({
     toast.success("Cart cleared successfully");
   };
 
-  // Set default address on mount
+  // Keep the selected address in sync when the address list is refreshed.
   useEffect(() => {
-    const defaultAddress = userAddresses.find((addr) => addr.default);
-    if (defaultAddress) {
-      setSelectedAddress(defaultAddress);
-    } else if (userAddresses.length > 0) {
-      setSelectedAddress(userAddresses[0]);
-    }
-  }, []);
+    setSelectedAddress((currentAddress) => {
+      const refreshedSelection = userAddresses.find(
+        (address) => address._id === currentAddress?._id
+      );
+      if (refreshedSelection) return refreshedSelection;
+
+      return (
+        userAddresses.find((address) => address.default) ??
+        userAddresses[0] ??
+        null
+      );
+    });
+  }, [userAddresses]);
 
   // New pricing structure:
   // 1. Subtotal = gross amount (sum of original prices before discount)

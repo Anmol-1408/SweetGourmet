@@ -53,12 +53,18 @@ export function AddressSelector({
   const visibleAddresses = addresses.slice(0, MAX_VISIBLE_ADDRESSES);
 
   const handleAddressAdded = async () => {
-    if (onAddressesRefresh) {
-      setIsLoading(true);
+    if (!onAddressesRefresh) {
+      window.location.reload();
+      return;
+    }
+
+    setIsLoading(true);
+    try {
       await onAddressesRefresh();
+      setIsSidebarOpen(false);
+    } finally {
       setIsLoading(false);
     }
-    setIsSidebarOpen(false);
   };
 
   if (isLoading) {

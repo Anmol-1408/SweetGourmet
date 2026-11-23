@@ -40,6 +40,19 @@ export function ClientCartContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const fetchAddresses = useCallback(async () => {
+    const response = await fetch("/api/user/addresses", {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to load addresses");
+    }
+
+    const data: { addresses: Address[] } = await response.json();
+    return data.addresses;
+  }, []);
+
   const fetchUserData = useCallback(async () => {
     if (!isLoaded || !user) return;
 
@@ -53,49 +66,32 @@ export function ClientCartContent() {
     try {
       setLoading(true);
 
-      // Fetch user data from API endpoint
-      const response = await fetch(
-        `/api/user-data?email=${encodeURIComponent(userEmail)}`
-      );
+      const [response, addresses] = await Promise.all([
+        fetch(`/api/user-data?email=${encodeURIComponent(userEmail)}`, {
+          cache: "no-store",
+        }),
+        fetchAddresses(),
+      ]);
 
       if (!response.ok) {
         throw new Error("Failed to fetch user data");
       }
 
       const data = await response.json();
-      setUserData(data);
+      setUserData({ ...data, addresses });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load user data");
     } finally {
       setLoading(false);
     }
-  }, [isLoaded, user]);
+  }, [fetchAddresses, isLoaded, user]);
 
-  const refreshAddresses = async () => {
-    if (!user) return;
-
-    const userEmail = user.emailAddresses[0]?.emailAddress;
-    if (!userEmail) return;
-
-    try {
-      // Only fetch addresses to refresh them
-      const response = await fetch(
-        `/api/user-data?email=${encodeURIComponent(userEmail)}`
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to refresh addresses");
-      }
-
-      const data = await response.json();
-      setUserData((prev) =>
-        prev ? { ...prev, addresses: data.addresses } : data
-      );
-    } catch (err) {
-      console.error("Failed to refresh addresses:", err);
-      // Don't show error toast for refresh failures
-    }
-  };
+  const refreshAddresses = useCallback(async () => {
+    const addresses = await fetchAddresses();
+    setUserData((prev) =>
+      prev ? { ...prev, addresses } : { addresses, orders: [] }
+    );
+  }, [fetchAddresses]);
 
   useEffect(() => {
     fetchUserData();
