@@ -48,7 +48,7 @@ const HomeBanner = async () => {
               </div>
 
               {/* Features */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-6 animate-fadeInUp delay-400">
+              {/* <div className="flex flex-wrap justify-center lg:justify-start gap-6 animate-fadeInUp delay-400">
                 {[
                   {
                     icon: Star,
@@ -76,7 +76,7 @@ const HomeBanner = async () => {
                     </span>
                   </div>
                 ))}
-              </div>
+              </div> */}
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fadeInUp delay-600">

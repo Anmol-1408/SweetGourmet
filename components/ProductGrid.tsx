@@ -213,7 +213,7 @@ const ProductGrid = () => {
                 View:
               </span>
               <div className="flex items-center gap-1">
-                <ViewModeButton
+                {/* <ViewModeButton
                   mode="grid-2"
                   icon={<Grid3X3 size={16} />}
                   label="2 Columns"
@@ -227,7 +227,7 @@ const ProductGrid = () => {
                   mode="grid-4"
                   icon={<LayoutGrid size={16} />}
                   label="4 Columns"
-                />
+                /> */}
                 <ViewModeButton
                   mode="grid-5"
                   icon={<LayoutGrid size={16} />}
