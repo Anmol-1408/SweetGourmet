@@ -197,12 +197,12 @@ export default function UserSettingsPage() {
                 Add an extra layer of security to your account
               </p>
             </div>
-            <Switch
+            {/* <Switch
               checked={settings.twoFactorAuth}
               onCheckedChange={(checked) =>
                 handleSettingChange("twoFactorAuth", checked)
               }
-            />
+            /> */}
           </div>
 
           <div className="flex items-center justify-between">

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
-import logoImage from "@/public/logo.png";
+import logoImage from "@/public/logo.jpeg";
 import Image from "next/image";
 
 interface Props {

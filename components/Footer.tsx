@@ -22,11 +22,11 @@ const Footer = () => {
             <p className="text-gray-600 text-sm">
               {contactConfig.company.description}
             </p>
-            <SocialMedia
+            {/* <SocialMedia
               className="text-dark-color/60"
               iconClassName="border-dark-color/60 hover:border-shop_dark_green hover:text-shop_dark_green"
               tooltipClassName="bg-dark-color text-white"
-            />
+            /> */}
           </div>
 
           <div>

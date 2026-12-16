@@ -39,18 +39,18 @@ const ShopByBrands = async () => {
         <div className="inline-flex items-center gap-3 mb-4">
           <div className="h-1 w-12 bg-gradient-to-r from-shop_orange to-shop_light_orange rounded-full"></div>
           <Title className="text-3xl lg:text-4xl font-bold text-dark-color">
-            Shop By Brands
+            Shop By manufacturers
           </Title>
           <div className="h-1 w-12 bg-gradient-to-l from-shop_orange to-shop_light_orange rounded-full"></div>
         </div>
         <p className="text-light-color text-lg max-w-2xl mx-auto">
-          Discover products from your favorite trusted brands
+          Discover products from your favorite trusted manufacturers
         </p>
         <Link
           href={"/shop"}
           className="inline-flex items-center gap-2 mt-6 px-6 py-3 bg-shop_light_pink text-shop_dark_green font-semibold rounded-full hover:bg-shop_orange hover:text-white border-2 border-shop_orange hoverEffect"
         >
-          Explore All Brands
+          Explore All Manufacturers
           <svg
             className="w-4 h-4 hoverEffect group-hover:translate-x-1"
             fill="none"
@@ -102,7 +102,7 @@ const ShopByBrands = async () => {
             <span className="font-semibold text-shop_orange">
               {brands?.length}+
             </span>{" "}
-            trusted brands and counting
+            trusted manufacturers and counting
           </p>
         </div>
       </div>
