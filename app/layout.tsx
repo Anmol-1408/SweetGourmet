@@ -104,7 +104,7 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
-  const GADSENSE_CLIENT_ID = "ca-pub-6542623777003381"; // Define it once
+  const GADSENSE_CLIENT_ID = ""; // Define it once
   return (
     <html lang="en">
       <Head>

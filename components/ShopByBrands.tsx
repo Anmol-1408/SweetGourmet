@@ -119,30 +119,10 @@ const ShopByBrands = async () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {extraData?.map((item, index) => (
-            <div
-              key={index}
-              className="group text-center p-6 rounded-2xl bg-gradient-to-br from-shop_light_bg to-white border border-shop_light_green/10 hover:border-shop_orange/30 hover:shadow-lg hoverEffect"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              {/* Icon Container */}
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-shop_light_pink to-shop_light_orange/20 text-shop_orange group-hover:from-shop_orange group-hover:to-shop_light_orange group-hover:text-white group-hover:scale-110 hoverEffect mb-4">
-                <span className="transform group-hover:scale-110 hoverEffect">
-                  {item?.icon}
-                </span>
-              </div>
-
-              {/* Content */}
-              <div>
-                <h4 className="text-lg font-bold text-dark-color group-hover:text-shop_dark_green hoverEffect mb-2">
-                  {item?.title}
-                </h4>
-                <p className="text-light-color text-sm leading-relaxed">
-                  {item?.description}
-                </p>
-              </div>
-            </div>
-          ))}
+          
+          
+            
+          
         </div>
 
         {/* Features Footer */}

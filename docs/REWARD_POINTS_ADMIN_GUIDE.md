@@ -1,6 +1,6 @@
-# Reward Points: Admin Guide
+# Reward Points and Loyalty Points
 
-This guide explains the store's points in everyday language. There are two different balances: **Reward Points** and **Loyalty Points**. They are earned in different ways, so do not treat them as the same thing.
+The store has two different points balances: **Reward Points** and **Loyalty Points**. They are earned in different ways and are not the same thing.
 
 ## Reward Points: based on how much the customer spends on one order
 
@@ -33,7 +33,7 @@ Loyalty Points are separate from Reward Points and do not depend on the order pr
 
 Only orders counted as completed contribute to this order milestone. Pending, processing, or cancelled orders should not be treated as completed.
 
-The current Premium account approval flow also assigns **100 Loyalty Points** as a welcome amount. This is separate from the completed-order milestone, so check the customer's actual balance rather than assuming the two amounts have been combined.
+Premium membership currently includes **100 Loyalty Points** as a welcome amount. This is separate from the completed-order milestone, so the balance may include both.
 
 ## How the two balances differ
 
@@ -42,32 +42,19 @@ The current Premium account approval flow also assigns **100 Loyalty Points** as
 | Reward Points | The value of each individual order | 5 points for the first full $3,000, then fewer points for each additional $3,000 |
 | Loyalty Points | The customer's number of completed orders | 100 points for every 5 completed orders |
 
-Both balances belong to the customer's account. They are not cash, wallet funds, or the same as a refund. The store's customer pages show Reward Points; the admin user screens currently show Loyalty Points and spending information.
-
-## Where an admin can check points
-
-1. Sign in to the Store Admin and open **Users**.
-2. Search for the customer and open their details.
-3. The current admin user list/details show the customer's **Loyalty Points** and spending information.
-4. The customer's **Reward Points** balance is shown on their profile/dashboard. If you need to verify the stored account record, ask the site owner or an authorized support person to check it.
-
-The admin screens do not currently provide buttons to add, remove, or redeem points. Do not edit point balances directly in Sanity to resolve a customer question. If a balance looks wrong, record the customer's account email and relevant order details, then ask the site owner to investigate.
+Both balances belong to the customer's account. They are not cash, wallet funds, or the same as a refund. Customers can see their Reward Points on their profile or dashboard.
 
 ## Can customers spend points?
 
-The current points setup tracks balances, but it does not define a cash value for points or provide a points-to-discount checkout option. Do not promise that points can be exchanged for money, store credit, or a discount unless the store owner has separately confirmed a policy.
+The current points setup tracks balances, but it does not define a cash value for points or provide a points-to-discount checkout option. Points should not be described as money, store credit, or a discount.
 
-## If a customer says points are missing
+## If a points balance seems incorrect
 
-1. Confirm which balance they mean: **Reward Points** or **Loyalty Points**.
-2. Check the order total for Reward Points. A single order under $3,000 does not meet the current earning threshold.
-3. For Loyalty Points, check how many of the customer's orders are marked completed.
-4. Check the balance shown to the customer and the Loyalty Points shown in Store Admin.
-5. If the balance still seems incorrect, note the customer's email, order number, order total, and order status, then contact the site owner. Do not promise or manually enter an adjustment.
+Check which balance is involved. Reward Points depend on the total of an individual order; Loyalty Points depend on completed orders. If the balance still seems incorrect, contact customer support with the order number and details.
 
 ## Important notes
 
-- The figures in this guide are the current standard settings. The site owner may change them.
-- Points are separate from wallet money and refunds. Premium account approval may grant the separate 100-point Loyalty Points welcome amount described above.
+- The figures in this guide are the current standard and may change.
+- Points are separate from wallet money and refunds. Premium membership may include the 100-point Loyalty Points welcome amount described above.
 - A point balance is not a payment or refund record.
-- If an expected points update does not appear, ask the site owner to verify the order and account rather than changing customer records yourself.
+- If an expected points update does not appear, contact customer support to check the order and account.
