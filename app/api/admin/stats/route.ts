@@ -4,7 +4,6 @@ import { client } from "@/sanity/lib/client";
 import { isUserAdmin } from "@/lib/adminUtils";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 60; // Cache for 60 seconds
 
 export async function GET() {
   try {
@@ -118,7 +117,7 @@ export async function GET() {
 
     return NextResponse.json(stats, {
       headers: {
-        "Cache-Control": "private, max-age=60, stale-while-revalidate=30",
+        "Cache-Control": "private, no-store, no-cache, must-revalidate, max-age=0",
       },
     });
   } catch (error) {

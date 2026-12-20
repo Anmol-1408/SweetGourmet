@@ -215,56 +215,6 @@ export async function invalidateNavigation() {
 }
 
 // ============================================================================
-// CACHE CONFIGURATION
-// ============================================================================
-
-/**
- * Get cache configuration for different content types
- * Returns optimized cache settings based on content volatility
- */
-export const CACHE_CONFIG = {
-  // Static content - cache for 1 hour
-  STATIC: {
-    revalidate: 3600,
-  },
-
-  // Homepage - cache for 5 minutes (dynamic content)
-  HOMEPAGE: {
-    revalidate: 300,
-  },
-
-  // Product listings - cache for 10 minutes
-  PRODUCT_LIST: {
-    revalidate: 600,
-  },
-
-  // Product details - cache for 30 minutes
-  PRODUCT_DETAIL: {
-    revalidate: 1800,
-  },
-
-  // Category pages - cache for 15 minutes
-  CATEGORY: {
-    revalidate: 900,
-  },
-
-  // Reviews - cache for 5 minutes (frequently updated)
-  REVIEWS: {
-    revalidate: 300,
-  },
-
-  // User-specific data - don't cache (always fresh)
-  USER_DATA: {
-    revalidate: 0,
-  },
-
-  // Orders - cache for 1 minute (near real-time)
-  ORDERS: {
-    revalidate: 60,
-  },
-} as const;
-
-// ============================================================================
 // COMPREHENSIVE INVALIDATION HELPERS
 // ============================================================================
 

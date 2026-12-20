@@ -1,8 +1,13 @@
-# Next.js 16 Caching Revolution - Implementation Guide
+# Historical: Next.js 16 Caching Implementation Guide
+
+> This guide describes a previous implementation and is retained for historical
+> reference only. The application now disables data and page caching. Do not
+> copy the examples below into active application code.
 
 ## 📖 Overview
 
-This guide documents the comprehensive caching strategy implemented across the ShopCart e-commerce application using **Next.js 16's Caching Revolution** features. Our caching implementation leverages `unstable_cache` and `revalidatePath` for optimal performance while ensuring data consistency.
+The sections below describe the former caching strategy and no longer represent
+the active application configuration.
 
 ## 🎯 Caching Philosophy
 

@@ -10,6 +10,9 @@ interface ProductSpecsProps {
 }
 
 const ProductSpecs = ({ product }: ProductSpecsProps) => {
+  const isStockUnknown =
+    product.stock === undefined || product.stock === null;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
       {/* Product Features */}
@@ -24,94 +27,95 @@ const ProductSpecs = ({ product }: ProductSpecsProps) => {
         </CardHeader>
         <CardContent className="space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Stock:</span>
+            <span className="text-gray-600">Availability:</span>
             <Badge
-              variant={product?.stock === 0 ? "destructive" : "default"}
+              variant={
+                product?.stock === 0
+                  ? "destructive"
+                  : isStockUnknown
+                  ? "secondary"
+                  : "default"
+              }
               className={
                 product?.stock === 0
                   ? ""
+                  : isStockUnknown
+                  ? "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   : "bg-green-100 text-green-700 hover:bg-green-200"
               }
             >
               {product?.stock === 0
                 ? "Out of Stock"
-                : `${product?.stock} Available`}
+                : isStockUnknown
+                ? "Check availability"
+                : `${product.stock} Available`}
             </Badge>
           </div>
-          {product?.brand && (
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Brand:</span>
-              <span className="font-medium">Brand</span>
-            </div>
-          )}
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">SKU:</span>
+            <span className="text-gray-600">Product ID:</span>
             <span className="font-medium text-xs text-gray-500">
-              #{product?.slug?.current?.slice(-8).toUpperCase()}
+              #
+              {(product.slug?.current || product._id)
+                .slice(-8)
+                .toUpperCase()}
             </span>
           </div>
         </CardContent>
       </Card>
 
-      {/* Shipping Info */}
+      {/* Delivery Estimate */}
       <Card className="border-2 border-gray-100 hover:border-shop_light_green/30 transition-colors">
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
             <Truck className="h-5 w-5 text-shop_orange" />
-            <CardTitle className="text-sm font-semibold">Shipping</CardTitle>
+            <CardTitle className="text-sm font-semibold">
+              Delivery Estimate
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
-          <div className="flex items-center gap-2">
-            <span className="text-green-600 font-medium">✓ Free Shipping</span>
+          <div className="text-gray-600">
+            Estimated: 2-5 business days, depending on location
           </div>
-          <div className="text-gray-600">Estimated: 2-5 business days</div>
-          <div className="text-gray-600">Express: 1-2 business days</div>
         </CardContent>
       </Card>
 
-      {/* Warranty */}
+      {/* Product Care */}
       <Card className="border-2 border-gray-100 hover:border-shop_light_green/30 transition-colors">
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
             <Shield className="h-5 w-5 text-shop_orange" />
-            <CardTitle className="text-sm font-semibold">Warranty</CardTitle>
+            <CardTitle className="text-sm font-semibold">
+              Storage & Care
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
+          <div className="text-gray-600">Store in a cool, dry place</div>
           <div className="text-gray-600">
-            <span className="font-medium text-shop_dark_green">1 Year</span>{" "}
-            Manufacturer Warranty
+            Keep chocolate away from heat and direct sunlight
           </div>
           <div className="text-gray-600">
-            <span className="font-medium text-shop_dark_green">30 Days</span>{" "}
-            Return Policy
+            Follow storage directions on the product packaging
           </div>
-          <div className="text-gray-600">Free Tech Support</div>
         </CardContent>
       </Card>
 
-      {/* Quality Assurance */}
+      {/* Treat Information */}
       <Card className="border-2 border-gray-100 hover:border-shop_light_green/30 transition-colors">
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
             <Award className="h-5 w-5 text-shop_orange" />
-            <CardTitle className="text-sm font-semibold">Quality</CardTitle>
+            <CardTitle className="text-sm font-semibold">
+              Sweet Treats
+            </CardTitle>
           </div>
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
-          <div className="flex items-center gap-2">
-            <span className="text-green-600 font-medium">✓ Quality Tested</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-green-600 font-medium">
-              ✓ Authentic Product
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-green-600 font-medium">
-              ✓ Secure Packaging
-            </span>
+          <div className="text-gray-600">Chocolates, candies, and snacks</div>
+          <div className="text-gray-600">Perfect for gifting and sharing</div>
+          <div className="text-gray-600">
+            Check the package for ingredients and allergen information
           </div>
         </CardContent>
       </Card>

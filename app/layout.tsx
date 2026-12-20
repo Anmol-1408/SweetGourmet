@@ -9,6 +9,9 @@ import { UserDataProvider } from "@/contexts/UserDataContext";
 import PremiumFloatingButton from "@/components/PremiumFloatingButton";
 import "./globals.css";
 
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
+
 const poppins = localFont({
   src: "./fonts/Poppins.woff2",
   variable: "--font-poppins",

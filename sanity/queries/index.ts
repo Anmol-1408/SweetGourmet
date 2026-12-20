@@ -1,4 +1,3 @@
-import { unstable_cache } from "next/cache";
 import { sanityFetch } from "../lib/live";
 import {
   ADDRESS_QUERY,
@@ -22,233 +21,136 @@ import {
 import { getOrderById } from "./userQueries";
 import type { Category } from "@/sanity.types";
 
-// ============================================================================
-// CACHED DATA FETCHERS - Next.js 16 Caching Revolution
-// ============================================================================
+const getBanner = async () => {
+  try {
+    const { data } = await sanityFetch({ query: BANNER_QUERY });
+    return data ?? [];
+  } catch (error) {
+    console.error("Error fetching sale banner:", error);
+    return [];
+  }
+};
 
-// ============================================================================
-// CACHED DATA FETCHERS - Next.js 16 Caching Revolution
-// ============================================================================
+const getFeaturedCategory = async (quantity: number) => {
+  try {
+    const { data } = await sanityFetch({
+      query: FEATURED_CATEGORY_QUERY,
+      params: { quantity },
+    });
+    return data ?? [];
+  } catch (error) {
+    console.error("Error fetching featured category:", error);
+    return [];
+  }
+};
 
-/**
- * Get banner data - cached for 5 minutes
- * Banners change infrequently, safe to cache
- */
-const getBanner = unstable_cache(
-  async () => {
-    try {
-      const { data } = await sanityFetch({ query: BANNER_QUERY });
-      return data ?? [];
-    } catch (error) {
-      console.error("Error fetching sale banner:", error);
-      return [];
-    }
-  },
-  ["banner"],
-  { revalidate: 300, tags: ["homepage", "banners"] }
-);
+const getAllProducts = async () => {
+  try {
+    const { data } = await sanityFetch({
+      query: ALL_PRODUCTS_QUERY,
+      stega: false,
+    });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching all products:", error);
+    return [];
+  }
+};
 
-/**
- * Get featured categories - cached for 15 minutes
- * Featured categories are relatively static
- */
-const getFeaturedCategory = unstable_cache(
-  async (quantity: number) => {
-    try {
-      const { data } = await sanityFetch({
-        query: FEATURED_CATEGORY_QUERY,
-        params: { quantity },
-      });
-      return data ?? [];
-    } catch (error) {
-      console.error("Error fetching featured category:", error);
-      return [];
-    }
-  },
-  ["featured-categories"],
-  { revalidate: 900, tags: ["categories", "featured", "homepage"] }
-);
+const getDealProducts = async () => {
+  try {
+    const { data } = await sanityFetch({
+      query: DEAL_PRODUCTS,
+      stega: false,
+    });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching deal products:", error);
+    return [];
+  }
+};
 
-/**
- * Get all products - cached for 10 minutes
- * Product list updates moderately often
- */
-const getAllProducts = unstable_cache(
-  async () => {
-    try {
-      const { data } = await sanityFetch({
-        query: ALL_PRODUCTS_QUERY,
-        stega: false,
-      });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching all products:", error);
-      return [];
-    }
-  },
-  ["all-products"],
-  { revalidate: 600, tags: ["products"] }
-);
+const getFeaturedProducts = async () => {
+  try {
+    const { data } = await sanityFetch({ query: FEATURE_PRODUCTS });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching featured products:", error);
+    return [];
+  }
+};
 
-/**
- * Get deal products - cached for 5 minutes
- * Deals may change frequently
- */
-const getDealProducts = unstable_cache(
-  async () => {
-    try {
-      const { data } = await sanityFetch({
-        query: DEAL_PRODUCTS,
-        stega: false,
-      });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching deal products:", error);
-      return [];
-    }
-  },
-  ["deal-products"],
-  { revalidate: 300, tags: ["products", "deals", "homepage"] }
-);
+const getAllBrands = async () => {
+  try {
+    const { data } = await sanityFetch({ query: BRANDS_QUERY });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching all brands:", error);
+    return [];
+  }
+};
 
-/**
- * Get featured products - cached for 10 minutes
- * Featured products are manually curated
- */
-const getFeaturedProducts = unstable_cache(
-  async () => {
-    try {
-      const { data } = await sanityFetch({ query: FEATURE_PRODUCTS });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching featured products:", error);
-      return [];
-    }
-  },
-  ["featured-products"],
-  { revalidate: 600, tags: ["products", "featured", "homepage"] }
-);
+const getLatestBlogs = async () => {
+  try {
+    const { data } = await sanityFetch({ query: LATEST_BLOG_QUERY });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching latest blogs:", error);
+    return [];
+  }
+};
 
-/**
- * Get all brands - cached for 1 hour
- * Brand list rarely changes
- */
-const getAllBrands = unstable_cache(
-  async () => {
-    try {
-      const { data } = await sanityFetch({ query: BRANDS_QUERY });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching all brands:", error);
-      return [];
-    }
-  },
-  ["all-brands"],
-  { revalidate: 3600, tags: ["brands"] }
-);
+const getAllBlogs = async (quantity: number) => {
+  try {
+    const { data } = await sanityFetch({
+      query: GET_ALL_BLOG,
+      params: { quantity },
+    });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching all blogs:", error);
+    return [];
+  }
+};
 
-/**
- * Get latest blogs - cached for 5 minutes
- * Blog content updates regularly
- */
-const getLatestBlogs = unstable_cache(
-  async () => {
-    try {
-      const { data } = await sanityFetch({ query: LATEST_BLOG_QUERY });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching latest blogs:", error);
-      return [];
-    }
-  },
-  ["latest-blogs"],
-  { revalidate: 300, tags: ["blogs", "homepage"] }
-);
+const getSingleBlog = async (slug: string) => {
+  try {
+    const { data } = await sanityFetch({
+      query: SINGLE_BLOG_QUERY,
+      params: { slug },
+    });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching blog:", error);
+    return [];
+  }
+};
 
-/**
- * Get all blogs with limit - cached for 10 minutes
- */
-const getAllBlogs = unstable_cache(
-  async (quantity: number) => {
-    try {
-      const { data } = await sanityFetch({
-        query: GET_ALL_BLOG,
-        params: { quantity },
-      });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching all blogs:", error);
-      return [];
-    }
-  },
-  ["all-blogs"],
-  { revalidate: 600, tags: ["blogs"] }
-);
+const getBlogCategories = async () => {
+  try {
+    const { data } = await sanityFetch({
+      query: BLOG_CATEGORIES,
+    });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching blog categories:", error);
+    return [];
+  }
+};
 
-/**
- * Get single blog by slug - cached for 30 minutes
- * Individual blog posts don't change often
- */
-const getSingleBlog = unstable_cache(
-  async (slug: string) => {
-    try {
-      const { data } = await sanityFetch({
-        query: SINGLE_BLOG_QUERY,
-        params: { slug },
-      });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching blog:", error);
-      return [];
-    }
-  },
-  ["single-blog"],
-  { revalidate: 1800, tags: ["blogs"] }
-);
+const getOthersBlog = async (slug: string, quantity: number) => {
+  try {
+    const { data } = await sanityFetch({
+      query: OTHERS_BLOG_QUERY,
+      params: { slug, quantity },
+    });
+    return data ?? [];
+  } catch (error) {
+    console.log("Error fetching other blogs:", error);
+    return [];
+  }
+};
 
-/**
- * Get blog categories - cached for 1 hour
- * Blog categories rarely change
- */
-const getBlogCategories = unstable_cache(
-  async () => {
-    try {
-      const { data } = await sanityFetch({
-        query: BLOG_CATEGORIES,
-      });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching blog categories:", error);
-      return [];
-    }
-  },
-  ["blog-categories"],
-  { revalidate: 3600, tags: ["blogs"] }
-);
-
-/**
- * Get other blogs (excluding current) - cached for 10 minutes
- */
-const getOthersBlog = unstable_cache(
-  async (slug: string, quantity: number) => {
-    try {
-      const { data } = await sanityFetch({
-        query: OTHERS_BLOG_QUERY,
-        params: { slug, quantity },
-      });
-      return data ?? [];
-    } catch (error) {
-      console.log("Error fetching other blogs:", error);
-      return [];
-    }
-  },
-  ["others-blog"],
-  { revalidate: 600, tags: ["blogs"] }
-);
-
-/**
- * Get addresses - not cached (user-specific data)
- */
 const getAddresses = async () => {
   try {
     const { data } = await sanityFetch({
@@ -261,42 +163,31 @@ const getAddresses = async () => {
   }
 };
 
-/**
- * Get categories - cached for 15 minutes
- * Category structure is relatively static
- */
-const getCategories = unstable_cache(
-  async (quantity?: number): Promise<Category[]> => {
-    try {
-      const query = quantity
-        ? `*[_type == 'category'] | order(name asc) [0...$quantity] {
+const getCategories = async (quantity?: number): Promise<Category[]> => {
+  try {
+    const query = quantity
+      ? `*[_type == 'category'] | order(name asc) [0...$quantity] {
             ...,
             "productCount": count(*[_type == "product" && references(^._id)])
           }`
-        : `*[_type == 'category'] | order(name asc) {
+      : `*[_type == 'category'] | order(name asc) {
             ...,
             "productCount": count(*[_type == "product" && references(^._id)])
           }`;
 
-      const { data } = await sanityFetch({
-        query,
-        params: quantity ? { quantity } : {},
-        stega: false,
-      });
+    const { data } = await sanityFetch({
+      query,
+      params: quantity ? { quantity } : {},
+      stega: false,
+    });
 
-      return (data ?? []) as unknown as Category[];
-    } catch (error) {
-      console.log("Error fetching categories with product count:", error);
-      return [];
-    }
-  },
-  ["categories-list"],
-  { revalidate: 900, tags: ["categories", "navigation"] }
-);
+    return (data ?? []) as unknown as Category[];
+  } catch (error) {
+    console.log("Error fetching categories with product count:", error);
+    return [];
+  }
+};
 
-/**
- * Get admin categories - not cached (admin data needs to be fresh)
- */
 const getAdminCategories = async () => {
   try {
     const { data } = await sanityFetch({ query: ADMIN_CATEGORIES_QUERY });
@@ -307,77 +198,57 @@ const getAdminCategories = async () => {
   }
 };
 
-/**
- * Get product by slug - cached for 30 minutes
- * Product details don't change frequently
- */
-const getProductBySlug = unstable_cache(
-  async (slug: string) => {
-    try {
-      const product = await sanityFetch({
-        query: PRODUCT_BY_SLUG_QUERY,
-        params: {
-          slug,
-        },
-        stega: false,
-      });
-      return product?.data || null;
-    } catch (error) {
-      console.error("Error fetching product by slug:", error);
-      return null;
-    }
-  },
-  ["product-by-slug"],
-  { revalidate: 1800, tags: ["products", "reviews"] }
-);
+const getProductBySlug = async (slug: string) => {
+  try {
+    const product = await sanityFetch({
+      query: PRODUCT_BY_SLUG_QUERY,
+      params: {
+        slug,
+      },
+      stega: false,
+    });
+    return product?.data || null;
+  } catch (error) {
+    console.error("Error fetching product by slug:", error);
+    return null;
+  }
+};
 
-/**
- * Get brand by slug - cached for 30 minutes
- * Brand info rarely changes
- */
-const getBrand = unstable_cache(
-  async (slug: string) => {
-    try {
-      const product = await sanityFetch({
-        query: BRAND_QUERY,
-        params: {
-          slug,
-        },
-      });
-      return product?.data || null;
-    } catch (error) {
-      console.error("Error fetching brand by slug:", error);
-      return null;
-    }
-  },
-  ["brand-by-slug"],
-  { revalidate: 1800, tags: ["brands"] }
-);
+const getBrand = async (slug: string) => {
+  try {
+    const product = await sanityFetch({
+      query: BRAND_QUERY,
+      params: {
+        slug,
+      },
+    });
+    return product?.data || null;
+  } catch (error) {
+    console.error("Error fetching brand by slug:", error);
+    return null;
+  }
+};
 
-/**
- * Get related products - cached for 15 minutes
- * Related products are dynamic but can be cached briefly
- */
-const getRelatedProducts = unstable_cache(
-  async (categoryIds: string[], currentSlug: string, limit: number = 4) => {
-    try {
-      const { data } = await sanityFetch({
-        query: RELATED_PRODUCTS_QUERY,
-        params: {
-          categoryIds,
-          currentSlug,
-          limit,
-        },
-      });
-      return data ?? [];
-    } catch (error) {
-      console.error("Error fetching related products:", error);
-      return [];
-    }
-  },
-  ["related-products"],
-  { revalidate: 900, tags: ["products"] }
-);
+const getRelatedProducts = async (
+  categoryIds: string[],
+  currentSlug: string,
+  limit: number = 4
+) => {
+  try {
+    const { data } = await sanityFetch({
+      query: RELATED_PRODUCTS_QUERY,
+      params: {
+        categoryIds,
+        currentSlug,
+        limit,
+      },
+    });
+    return data ?? [];
+  } catch (error) {
+    console.error("Error fetching related products:", error);
+    return [];
+  }
+};
 
 export {
   getBanner,

@@ -1,5 +1,5 @@
 import { TrolleyIcon } from "@sanity/icons";
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 
 export const productType = defineType({
   name: "product",
@@ -35,6 +35,42 @@ export const productType = defineType({
       type: "string",
     }),
     defineField({
+      name: "detailedDescription",
+      title: "Detailed Description",
+      type: "text",
+      rows: 6,
+    }),
+    defineField({
+      name: "additionalInformation",
+      title: "Additional Information",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Label",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "value",
+              title: "Value",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "label",
+              subtitle: "value",
+            },
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: "price",
       title: "Price",
       type: "number",
@@ -63,6 +99,13 @@ export const productType = defineType({
       title: "Brand",
       type: "reference",
       to: { type: "brand" },
+    }),
+    defineField({
+      name: "collection",
+      title: "Collection",
+      type: "string",
+      description:
+        "Optional product range or seasonal collection, such as Gift Boxes or Halloween.",
     }),
 
     defineField({

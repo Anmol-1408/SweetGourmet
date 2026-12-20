@@ -5,7 +5,9 @@ import FavoriteButton from "@/components/FavoriteButton";
 import ImageView from "@/components/common/ImageView";
 import PriceView from "@/components/PriceView";
 import ProductCharacteristics from "@/components/ProductCharacteristics";
-import ProductsDetails from "@/components/ProductsDetails";
+import ProductsDetails, {
+  type ProductDetailsProduct,
+} from "@/components/ProductsDetails";
 import DynamicBreadcrumb from "@/components/DynamicBreadcrumb";
 import ProductSpecs from "@/components/ProductSpecs";
 import ProductReviews from "@/components/ProductReviews";
@@ -37,7 +39,7 @@ import RelatedProducts from "./RelatedProducts";
 import { BRAND_QUERYResult } from "@/sanity.types";
 
 interface ProductContentProps {
-  product: Product;
+  product: ProductDetailsProduct;
   relatedProducts: Product[];
   brand: BRAND_QUERYResult | null;
 }
@@ -186,7 +188,7 @@ const ProductContent = ({
             </ProductActionWrapper>
 
             {/* Action Links */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-b-gray-200 py-5 -mt-2">
+            {/* <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-b-gray-200 py-5 -mt-2">
               <button className="flex items-center gap-2 text-sm text-black hover:text-shop_light_green hoverEffect transition-colors">
                 <RxBorderSplit className="text-lg" />
                 <span>Compare color</span>
@@ -203,12 +205,12 @@ const ProductContent = ({
                 <FiShare2 className="text-lg" />
                 <span>Share</span>
               </button>
-            </div>
+            </div> */}
 
             {/* Delivery Information */}
             <ProductActionWrapper delay={0.5}>
               <div className="flex flex-col">
-                <div className="border border-light-color/25 border-b-0 p-4 flex items-center gap-3 bg-white/70 rounded-t-lg">
+                {/* <div className="border border-light-color/25 border-b-0 p-4 flex items-center gap-3 bg-white/70 rounded-t-lg">
                   <Truck size={32} className="text-shop_orange" />
                   <div>
                     <p className="text-lg font-semibold text-black">
@@ -221,7 +223,7 @@ const ProductContent = ({
                       </button>
                     </p>
                   </div>
-                </div>
+                </div> */}
                 <div className="border border-light-color/25 p-4 flex items-center gap-3 bg-white/70 rounded-b-lg">
                   <CornerDownLeft size={32} className="text-shop_orange" />
                   <div>
@@ -243,7 +245,7 @@ const ProductContent = ({
 
         {/* Product Details Section */}
         <ProductSectionWrapper delay={0.6}>
-          <ProductsDetails />
+          <ProductsDetails product={product} />
         </ProductSectionWrapper>
 
         {/* Trust Indicators & Guarantees */}

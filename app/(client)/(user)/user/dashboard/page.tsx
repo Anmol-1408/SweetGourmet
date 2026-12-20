@@ -300,14 +300,15 @@ export default function UserDashboardPage() {
           (!userProfile.isActive &&
             userProfile.premiumStatus !== "pending" &&
             userProfile.premiumStatus !== "rejected")) && (
-          <PremiumBanner
-            onRegister={handlePremiumRegister}
-            onDismiss={() => {}}
-          />
+          // <PremiumBanner
+          //   onRegister={handlePremiumRegister}
+          //   onDismiss={() => {}}
+          // />
+          <></>
         )}
 
         {/* Premium Application Status */}
-        {userProfile && userProfile.premiumStatus === "pending" && (
+        {/* {userProfile && userProfile.premiumStatus === "pending" && (
           <div className="mb-6 p-6 bg-gradient-to-r from-amber-50 to-yellow-50 border-l-4 border-amber-400 rounded-lg shadow-sm">
             <div className="flex items-start gap-4">
               <div className="shrink-0">
@@ -367,7 +368,7 @@ export default function UserDashboardPage() {
               </div>
             </div>
           </div>
-        )}
+        )} */}
 
         {userProfile && userProfile.premiumStatus === "rejected" && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
