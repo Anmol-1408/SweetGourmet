@@ -4,6 +4,7 @@ import HomeBanner from "@/components/HomeBanner";
 import ProductGrid from "@/components/ProductGrid";
 import ShopByBrands from "@/components/ShopByBrands";
 // import ShopFeatures from "@/components/ShopFeatures";
+import Maintainace from "@/components/Maintainace";
 import { getCategories } from "@/sanity/queries";
 import { generateOrganizationSchema, generateWebsiteSchema } from "@/lib/seo";
 
@@ -29,15 +30,15 @@ export default async function Home() {
           __html: JSON.stringify(websiteSchema),
         }}
       />
-
-      <HomeBanner />
-      <div className="py-10">
+        {/* <ShopFeatures /> */}
+      <Maintainace />
+      {/* <HomeBanner /> */}
+      {/* <div className="py-10">
         <HomeCategories categories={categories} />
         <ProductGrid />
-        {/* <ShopFeatures /> */}
         <ShopByBrands />
         <LatestBlog />
-      </div>
+      </div> */}
     </div>
   );
 }
