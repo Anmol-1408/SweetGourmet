@@ -140,8 +140,6 @@ export async function POST() {
       businessStatus: "none",
       membershipType: "standard",
       premiumAppliedAt: new Date().toISOString(),
-      rewardPoints: 0,
-      loyaltyPoints: 0,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       preferences: {

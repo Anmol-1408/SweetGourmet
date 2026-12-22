@@ -20,7 +20,6 @@ import {
   Calendar,
   Clock,
   Database,
-  Gift,
   DollarSign,
   Bell,
   RefreshCw,
@@ -45,7 +44,6 @@ interface CombinedUser {
   activatedBy?: string;
   sanityId?: string;
   inSanity: boolean;
-  loyaltyPoints: number;
   totalSpent: number;
   notificationCount: number;
 }
@@ -99,14 +97,13 @@ export const UserDetailsSidebar: React.FC<UserDetailsSidebarProps> = ({
             inSanity: true,
             isActive: true,
             activatedAt: new Date().toISOString(),
-            loyaltyPoints: 0,
             totalSpent: 0,
             notificationCount: 0,
           };
           onUserUpdate(updatedUser);
           showToast.success(
             "User added to Sanity successfully!",
-            `${user.fullName} can now receive notifications and track loyalty points.`
+            `${user.fullName} can now receive notifications and have their activity tracked.`
           );
         } else {
           // For other actions, close the sidebar
@@ -292,16 +289,7 @@ export const UserDetailsSidebar: React.FC<UserDetailsSidebarProps> = ({
 
                     <Separator />
 
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="text-center">
-                        <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground mb-1">
-                          <Gift className="h-3 w-3" />
-                          Loyalty Points
-                        </div>
-                        <div className="text-lg font-semibold">
-                          {user.loyaltyPoints.toLocaleString()}
-                        </div>
-                      </div>
+                    <div className="grid grid-cols-1 gap-4">
                       <div className="text-center">
                         <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground mb-1">
                           <DollarSign className="h-3 w-3" />
@@ -355,7 +343,6 @@ export const UserDetailsSidebar: React.FC<UserDetailsSidebarProps> = ({
                     </div>
                     <ul className="text-xs text-muted-foreground mt-1 space-y-1">
                       <li>• Notification management</li>
-                      <li>• Loyalty points tracking</li>
                       <li>• Purchase history</li>
                       <li>• User preferences</li>
                     </ul>

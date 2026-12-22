@@ -101,7 +101,6 @@ export async function POST(
             preferredCurrency: "USD",
             preferredLanguage: "en",
           },
-          loyaltyPoints: 0,
           totalSpent: 0,
           notifications: [],
           wishlist: [],

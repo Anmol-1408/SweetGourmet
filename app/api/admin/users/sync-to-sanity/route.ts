@@ -113,7 +113,6 @@ export async function POST(req: NextRequest) {
               preferredCurrency: "USD",
               preferredLanguage: "en",
             },
-            loyaltyPoints: 0,
             totalSpent: 0,
             notifications: [],
             wishlist: [],

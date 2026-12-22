@@ -60,8 +60,6 @@ interface SanityUser {
   };
   addresses?: Address[];
   preferences?: Record<string, unknown>;
-  loyaltyPoints?: number;
-  rewardPoints?: number;
   totalSpent?: number;
   lastLogin?: string;
   isActive?: boolean;

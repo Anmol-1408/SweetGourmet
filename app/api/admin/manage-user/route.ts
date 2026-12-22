@@ -49,8 +49,6 @@ export async function POST(request: NextRequest) {
         membershipType: setPremium ? "premium" : "standard",
         activatedAt: new Date().toISOString(),
         activatedBy: "admin-creation",
-        rewardPoints: 0,
-        loyaltyPoints: setPremium ? 100 : 0,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         preferences: {

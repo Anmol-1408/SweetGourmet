@@ -203,7 +203,6 @@ export type User = {
     preferredCurrency?: "USD" | "EUR" | "GBP" | "CAD";
     preferredLanguage?: "en" | "es" | "fr" | "de";
   };
-  rewardPoints?: number;
   wishlist?: Array<{
     _ref: string;
     _type: "reference";
@@ -231,7 +230,6 @@ export type User = {
     _key: string;
     [internalGroqTypeReferenceTo]?: "order";
   }>;
-  loyaltyPoints?: number;
   totalSpent?: number;
   walletBalance?: number;
   walletTransactions?: Array<{

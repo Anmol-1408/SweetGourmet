@@ -29,7 +29,6 @@ export async function POST(request: NextRequest) {
           membershipType: "premium",
           premiumApprovedBy: adminEmail,
           premiumApprovedAt: new Date().toISOString(),
-          loyaltyPoints: 100, // Welcome bonus
           updatedAt: new Date().toISOString(),
         })
         .commit();

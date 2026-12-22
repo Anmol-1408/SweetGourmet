@@ -19,7 +19,6 @@ interface SanityUser {
   createdAt?: string;
   activatedAt?: string;
   activatedBy?: string;
-  loyaltyPoints?: number;
   totalSpent?: number;
   notificationCount?: number;
   isEmployee?: boolean;
@@ -78,7 +77,6 @@ export async function GET(request: NextRequest) {
               isActive,
               activatedAt,
               activatedBy,
-              loyaltyPoints,
               totalSpent,
               "notificationCount": count(notifications),
               isEmployee,
@@ -91,7 +89,6 @@ export async function GET(request: NextRequest) {
               isActive,
               activatedAt,
               activatedBy,
-              loyaltyPoints,
               totalSpent,
               "notificationCount": count(notifications),
               isEmployee,
@@ -132,7 +129,6 @@ export async function GET(request: NextRequest) {
         activatedBy: sanityUser?.activatedBy,
         sanityId: sanityUser?._id,
         inSanity: !!sanityUser,
-        loyaltyPoints: sanityUser?.loyaltyPoints || 0,
         totalSpent: sanityUser?.totalSpent || 0,
         notificationCount: sanityUser?.notificationCount || 0,
         // Employee fields

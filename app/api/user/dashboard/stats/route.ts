@@ -32,7 +32,6 @@ export async function GET(request: NextRequest) {
       unreadNotifications:
         userNotifications?.filter((notification) => !notification.read)
           .length || 0,
-      rewardPoints: userData?.rewardPoints || 0,
       walletBalance: userData?.walletBalance || 0,
     };
 

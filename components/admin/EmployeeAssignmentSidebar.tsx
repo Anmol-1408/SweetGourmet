@@ -56,7 +56,6 @@ interface CombinedUser {
   activatedBy?: string;
   sanityId?: string;
   inSanity: boolean;
-  loyaltyPoints: number;
   totalSpent: number;
   notificationCount: number;
   // Employee fields

@@ -56,8 +56,6 @@ type UserByClerkIdResult = {
     status?: string;
     orderDate?: string;
   }>;
-  loyaltyPoints?: number;
-  rewardPoints?: number;
   totalSpent?: number;
   lastLogin?: string;
   isActive?: boolean;
@@ -227,8 +225,6 @@ export const USER_BY_CLERK_ID_QUERY = `
       status,
       orderDate
     },
-    loyaltyPoints,
-    rewardPoints,
     totalSpent,
     lastLogin,
     isActive,

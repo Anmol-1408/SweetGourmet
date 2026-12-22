@@ -116,14 +116,6 @@ export const userType = defineType({
       ],
     }),
     defineField({
-      name: "rewardPoints",
-      title: "Reward Points",
-      type: "number",
-      initialValue: 0,
-      validation: (Rule) => Rule.min(0),
-      description: "User's accumulated reward points",
-    }),
-    defineField({
       name: "wishlist",
       title: "Wishlist",
       type: "array",
@@ -206,13 +198,6 @@ export const userType = defineType({
         }),
       ],
       description: "User's order history",
-    }),
-    defineField({
-      name: "loyaltyPoints",
-      title: "Loyalty Points",
-      type: "number",
-      initialValue: 0,
-      validation: (Rule) => Rule.min(0),
     }),
     defineField({
       name: "totalSpent",

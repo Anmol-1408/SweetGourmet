@@ -7,7 +7,6 @@ import {
   Package,
   Heart,
   Bell,
-  Star,
   TrendingUp,
   Clock,
   ArrowRight,
@@ -35,7 +34,6 @@ interface UserStats {
   wishlistCount: number;
   notificationsCount: number;
   unreadNotifications: number;
-  rewardPoints: number;
   walletBalance: number;
 }
 
@@ -72,7 +70,6 @@ export default function UserDashboardPage() {
     wishlistCount: 0,
     notificationsCount: 0,
     unreadNotifications: 0,
-    rewardPoints: 0,
     walletBalance: 0,
   });
   const [recentActivity, setRecentActivity] = useState<RecentActivity[]>([]);
@@ -432,7 +429,6 @@ export default function UserDashboardPage() {
                     <ul className="text-green-700 text-xs space-y-1">
                       <li>• Exclusive access to premium features</li>
                       <li>• Priority customer support</li>
-                      <li>• Enhanced rewards and loyalty points</li>
                       <li>• Eligible for Business Account upgrade</li>
                     </ul>
                   </div>
@@ -675,17 +671,6 @@ export default function UserDashboardPage() {
           <CardContent>
             <div className="text-3xl font-bold mb-1">{stats.wishlistCount}</div>
             <p className="text-xs text-red-100">Items saved</p>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-linear-to-br from-green-500 to-green-600 text-white border-0 shadow-lg hover:shadow-xl transition-shadow">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-            <CardTitle className="text-sm font-medium">Reward Points</CardTitle>
-            <Star className="h-5 w-5" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold mb-1">{stats.rewardPoints}</div>
-            <p className="text-xs text-green-100">Available points</p>
           </CardContent>
         </Card>
 

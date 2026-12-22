@@ -86,7 +86,6 @@ export async function createOrUpdateUser(userData: CreateUserData) {
         wishlist: [],
         addresses: [],
         orders: [],
-        loyaltyPoints: 0,
         totalSpent: 0,
         isActive: true,
         lastLogin: new Date().toISOString(),

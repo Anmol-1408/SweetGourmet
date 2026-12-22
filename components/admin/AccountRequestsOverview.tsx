@@ -136,7 +136,6 @@ export default function AccountRequestsOverview({
                 <li>• Exclusive product access</li>
                 <li>• Priority customer support</li>
                 <li>• Early sale notifications</li>
-                <li>• Enhanced reward points</li>
               </ul>
             </div>
             <div className="space-y-2">

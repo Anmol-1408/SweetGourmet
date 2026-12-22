@@ -1306,13 +1306,6 @@
         },
         "optional": true
       },
-      "rewardPoints": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "number"
-        },
-        "optional": true
-      },
       "wishlist": {
         "type": "objectAttribute",
         "value": {
@@ -1479,13 +1472,6 @@
               }
             }
           }
-        },
-        "optional": true
-      },
-      "loyaltyPoints": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "number"
         },
         "optional": true
       },

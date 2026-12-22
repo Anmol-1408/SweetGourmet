@@ -44,7 +44,6 @@ export default function ApplicationSuccessNotification({
       benefits: [
         "Exclusive premium features access",
         "Priority customer support",
-        "Enhanced rewards program",
         "Eligible for Business upgrades",
       ],
     },

@@ -66,7 +66,6 @@ interface CombinedUser {
   activatedBy?: string;
   sanityId?: string;
   inSanity: boolean;
-  loyaltyPoints: number;
   totalSpent: number;
   notificationCount: number;
   // Employee fields
@@ -560,8 +559,7 @@ const AdminUsers: React.FC = () => {
                                 </div>
                                 {user.inSanity && (
                                   <div className="text-xs text-muted-foreground">
-                                    Points: {user.loyaltyPoints} | Spent: $
-                                    {user.totalSpent}
+                                    Spent: ${user.totalSpent}
                                   </div>
                                 )}
                               </div>
@@ -747,8 +745,7 @@ const AdminUsers: React.FC = () => {
                             </div>
                             {user.inSanity && (
                               <div className="text-xs text-muted-foreground">
-                                Points: {user.loyaltyPoints} | Spent: $
-                                {user.totalSpent}
+                                Spent: ${user.totalSpent}
                               </div>
                             )}
                           </div>
